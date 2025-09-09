@@ -60,7 +60,7 @@ pipeline {
             steps {
                 echo "Déploiement intégration ${DATA_CENTER}"
                 unstash 'app'
-                sh "cp *.jar /home/plb/MyWork/jenkins/serveurs/${DATACENTER}.jar"
+                sh "cp *.jar /home/plb/MyWork/jenkins/serveurs/${DATA_CENTER}.jar"
             }
         }
 
