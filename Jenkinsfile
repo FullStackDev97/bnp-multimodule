@@ -9,6 +9,9 @@ pipeline {
         stage('Compile et tests') {
             steps {
                 sh 'mvn -Dmaven.test.failure.ignore=true clean package'
+                dir('application/target') {
+                    stash includes: '*.jar', name: 'app'
+                }
             }
             post {
                 always {
@@ -56,6 +59,8 @@ pipeline {
             }
             steps {
                 echo "Déploiement intégration ${DATA_CENTER}"
+                unstash 'app'
+                sh "cp *.jar /home/plb/MyWork/jenkins/serveurs/${DATACENTER}.jar"
             }
         }
 
