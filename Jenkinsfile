@@ -51,16 +51,21 @@ pipeline {
             
         stage('Déploiement intération') {
             input {
-                message 'In which data center shoul we deploy ?'
-                ok 'deploy'
-                parameters {
-                    choice choices: ['Paris', 'Lyon', 'Lille'], name: 'DATA_CENTER'
-                }
+                message 'should we deploy ?'
+                ok 'Yes deploy'
             }
             steps {
-                echo "Déploiement intégration ${DATA_CENTER}"
+                
                 unstash 'app'
-                sh "cp *.jar /home/plb/MyWork/jenkins/serveurs/${DATA_CENTER}.jar"
+                script{
+                    def config  = readJSON file: 'deployment.json'
+                    def dataCenters = config.dataCenters
+                    for (def dataCenter in dataCenters){
+                        sh "cp *.jar ${integrationURL}/${dataCenter}.jar"
+                        echo "Deployed in ${dataCenter} "
+                    }
+                }
+                
             }
         }
 
