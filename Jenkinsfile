@@ -12,8 +12,10 @@ pipeline {
     stages {
         stage('Compile et tests') {
             agent {
-                image 'maven:3-openjdk-17'
-                args '-V $HOME/.m2:root/m2'
+                docker{
+                    image 'maven:3-openjdk-17'
+                    args '-V $HOME/.m2:root/m2'
+                } 
             }
             steps {
                 echo 'Unit test et packaging'
