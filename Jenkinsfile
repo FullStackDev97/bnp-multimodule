@@ -11,7 +11,10 @@ pipeline {
 
     stages {
         stage('Compile et tests') {
-            agent any
+            agent {
+                image 'maven:3-openjdk-17'
+                args '-V $HOME/.m2:root/m2'
+            }
             steps {
                 echo 'Unit test et packaging'
                 sh 'mvn -Dmaven.test.failure.ignore=true clean package'
