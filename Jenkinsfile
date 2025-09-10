@@ -41,7 +41,7 @@ pipeline {
             steps{
                 unstash 'app'
                 script{
-                    def dockerImage = docker.build("fullstackdev97",".")
+                    def dockerImage = docker.build("fullstackdev97/multi-module",".")
                     docker.withRegistry('https://registry.hub.docker.com','DOCKER_CRED'){
                         dockerImage.push("${BRANCH_NAME}")
                     } 
