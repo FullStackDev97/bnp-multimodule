@@ -36,6 +36,19 @@ pipeline {
 
              
         }
+        stage('Deploy Docker hub'){
+            agent any
+            steps{
+                unstash 'app'
+                script{
+                    def dockerImage = docker.build("fullstackdev97",".")
+                    docker.withRegistry('https://registry.hub.docker.com','DOCKER_CRED'){
+                        dockerImage.push("${BRANCH_NAME}")
+                    } 
+                    echo 'Hello docker'
+                } 
+            } 
+        } 
         stage('Analyse qualité et vulnérabilités') {
             
             parallel {
