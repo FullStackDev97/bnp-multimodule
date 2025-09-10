@@ -4,11 +4,6 @@ def dataCenters
 pipeline {
    agent none 
 
-    /*tools {
-        maven 'MAVEN3'
-        jdk 'JDK21'
-    }*/
-
     stages {
         stage('Compile et tests') {
             agent {
@@ -42,6 +37,10 @@ pipeline {
              
         }
         stage('Analyse qualité et vulnérabilités') {
+            tools {
+                        maven 'MAVEN3'
+                        jdk 'JDK21'
+            }
             parallel {
                 stage('Vulnérabilités') {
                     agent any
