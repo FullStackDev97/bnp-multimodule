@@ -43,7 +43,7 @@ pipeline {
                     agent any
                     tools {
                         maven 'MAVEN3'
-                        jdk 'JDK21'
+                        jdk 'jdk 21'
             }
                     steps {
                         echo 'Tests de Vulnérabilités OWASP'
@@ -56,7 +56,7 @@ pipeline {
                     agent any
                     tools {
                         maven 'MAVEN3'
-                        jdk 'JDK21'
+                        jdk 'jdk 21'
             }
                     environment {
                         SONAR_TOKEN = credentials('SONAR_CRED')
