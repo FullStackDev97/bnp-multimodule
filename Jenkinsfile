@@ -4,10 +4,10 @@ def dataCenters
 pipeline {
    agent none 
 
-    tools {
+    /*tools {
         maven 'MAVEN3'
         jdk 'JDK21'
-    }
+    }*/
 
     stages {
         stage('Compile et tests') {
